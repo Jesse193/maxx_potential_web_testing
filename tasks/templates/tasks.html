@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html>
   <body>
-    <h1>Tasks:/h1>
+    <h1>Tasks:</h1>
+    <ul>
+      {% for task in tasks %}
+        <li id="task{{task.id}}">Title: {{task.title}} <br>Description: {{task.description}} <br>Completed: {{task.completed}}</li>
+      {% endfor %}
+    </ul>
   </body>
 </html>
