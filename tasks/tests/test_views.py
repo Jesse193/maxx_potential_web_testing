@@ -7,7 +7,6 @@ class TaskIndexViewList(TestCase):
 
   def setUp(self):
     task1 = Task.objects.create(title='Laundry', description='Do laundry')
-    task1.save()
     task2 = Task.objects.create(title='Dishes', description='Do dishes')
     task3 = Task.objects.create(title='Clean', description='Clean house')
     task4 = Task.objects.create(title='Walk Dog', description='Walk the dog')
@@ -18,7 +17,7 @@ class TaskIndexViewList(TestCase):
 
   def test_view_index_list_all_tasks(self):
     c = Client()
-    response = c.get("/")
+    response = c.get('')
 
     self.assertContains(response, 'Tasks:')
     self.assertContains(response, 'Title: Laundry')

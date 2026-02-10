@@ -2,9 +2,25 @@
 <html>
   <body>
     <h1>Tasks:</h1>
+    <h2>Add Task:</h2>
+    <form action=" " method="post">
+      {% csrf_token %}
+      <label for="title">Title: </label>
+      <input id="title" type="text" name="title">
+      <br>
+      <br>
+      <label for="description">Description:</label>
+      <input id="description" type="text" name="description">
+      <br>
+      <br>
+      <input type="submit" value="Submit">
+    </form>
+    <h2>To do:</h2>
     <ul>
       {% for task in tasks %}
         <li id="task{{task.id}}">Title: {{task.title}} <br>Description: {{task.description}} <br>Completed: {{task.completed}}</li>
+        <br>
+        <br>
       {% endfor %}
     </ul>
   </body>
