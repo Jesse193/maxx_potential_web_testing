@@ -31,7 +31,32 @@ class TaskCreateTest(LiveServerTestCase):
     description_input.send_keys('Do dishes')
     submit_button.click()
 
-    self.assertIn("", self.browser.page_source)
     self.assertIn('Title: Dishes', self.browser.page_source)
 
+  def test_task_title_cant_be_empty(self):
+    self.browser.get(self.live_server_url + '')
 
+    title_input = self.browser.find_element(By.NAME, 'title')
+    description_input = self.browser.find_element(By.NAME, 'description')
+    submit_button = self.browser.find_element(By.CSS_SELECTOR, "[type='submit']")
+
+    description_input.send_keys('Do dishes')
+    submit_button.click()
+
+    self.assertIn("title: This field cannot be blank", self.browser.page_source)
+
+
+  def test_task_description_cant_be_empty(self):
+    self.browser.get(self.live_server_url + '')
+
+    title_input = self.browser.find_element(By.NAME, 'title')
+    description_input = self.browser.find_element(By.NAME, 'description')
+    submit_button = self.browser.find_element(By.CSS_SELECTOR, "[type='submit']")
+
+    title_input.send_keys('Dishes')
+    submit_button.click()
+
+    self.assertIn("description: This field cannot be blank", self.browser.page_source)
+    
+
+      
