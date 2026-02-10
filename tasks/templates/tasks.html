@@ -3,6 +3,19 @@
   <body>
     <h1>Tasks:</h1>
     <h2>Add Task:</h2>
+    {% if errors %}
+      <div style="color: red;">
+        <ul>
+          {% for field, messages in errors.items %}
+            {% for message in messages %}
+             <li>
+              {{field}}: {{message}}
+             </li>
+            {% endfor %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
     <form action=" " method="post">
       {% csrf_token %}
       <label for="title">Title: </label>
