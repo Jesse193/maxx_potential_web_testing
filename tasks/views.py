@@ -2,6 +2,7 @@ from django.http import HttpResponse
 from django.template import loader
 from django.shortcuts import render, redirect
 from .models import Task
+from django.db.models import Q
 from django.core.exceptions import ValidationError
 
 def tasks(request):
@@ -58,3 +59,20 @@ def patch(request, id):
   tasks = Task.objects.all()
   
   return render(request, 'tasks.html', {'tasks': tasks, 'errors': errors})
+
+def filter(request):
+  q = request.GET.get('q', '')
+  Task.objects.all()
+
+  if q:
+    words = q.split()
+    query = Q()
+
+    for word in words:
+        query |= Q(title__icontains=word)
+    tasks = Task.objects.filter(query)
+  else:
+    Task.objects.all()
+    return redirect('tasks')
+
+  return render(request, 'tasks.html', {'tasks': tasks})
