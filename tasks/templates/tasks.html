@@ -2,7 +2,6 @@
 <html>
   <body>
     <h1>Tasks:</h1>
-    <h2>Add Task:</h2>
     {% if errors %}
       <div style="color: red;">
         <ul>
@@ -16,6 +15,16 @@
         </ul>
       </div>
     {% endif %}
+    <h2>Filter:</h2>
+    
+    <form action="{% url 'filter' %}" method="get">
+      {% csrf_token %}
+      <input id=filtersearchbar name="q" type="text">
+      <button id="filtersearchbutton" type="submit">Search</button>
+    </form>
+    <br>
+    <br>
+    <h2>Add Task:</h2>
     <form action=" " method="post">
       {% csrf_token %}
       <label for="title">Title: </label>
@@ -49,6 +58,7 @@
           {% csrf_token %}
           <button id="delete{{task.id}}" type="delete" href="delete/{task.id}" class="btn btn-danger">Delete</button>
         </form>
+        <br>
       {% endfor %}
     </ul>
   </body>
