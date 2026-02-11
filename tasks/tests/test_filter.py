@@ -7,7 +7,7 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-class TaskPatchTest(LiveServerTestCase):
+class TaskFilterTest(LiveServerTestCase):
   def setUp(self):
     self.task1 = Task.objects.create(title='Laundry', description='Do laundry')
     self.task2 = Task.objects.create(title='Clean', description='Clean up', completed=True)
