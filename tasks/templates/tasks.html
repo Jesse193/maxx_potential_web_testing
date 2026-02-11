@@ -35,12 +35,12 @@
       <input id="description" type="text" name="description">
       <br>
       <br>
-      <input type="submit" value="Submit">
+      <input id="createtask" type="submit" value="Submit">
     </form>
     <h2>To do:</h2>
     <ul>
       {% for task in tasks %}
-        <li id="task{{task.id}}">Title: {{task.title}} <br>Description: {{task.description}} <br>Completed: {{task.completed}}</li>
+        <li id="{{task.title}}">Title: {{task.title}} <br>Description: {{task.description}} <br>Completed: {{task.completed}}</li>
         <br>
         <br>
         <form action="{% url 'patch' task.id %}" method="post">
