@@ -40,4 +40,21 @@ def delete(request, id):
       errors={'ID': ["This id doesn't exist"]}
 
   return render(request, 'tasks.html', {'tasks': tasks, 'errors': errors})
+
+def patch(request, id):
+  errors = None
+
+  if request.method == "POST":
+    try:
+      task = Task.objects.get(id=id)
+      
+      task.completed = not task.completed
+
+      task.save()
+      return redirect('tasks')
+    except task.DoesNotExist:
+      errors={'ID': ["This id doesn't exist"]}
+
+  tasks = Task.objects.all()
   
+  return render(request, 'tasks.html', {'tasks': tasks, 'errors': errors})

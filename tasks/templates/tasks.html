@@ -34,6 +34,17 @@
         <li id="task{{task.id}}">Title: {{task.title}} <br>Description: {{task.description}} <br>Completed: {{task.completed}}</li>
         <br>
         <br>
+        <form action="{% url 'patch' task.id %}" method="post">
+          {% csrf_token %}
+          {% if not task.completed %}
+            <input type="hidden" name="completed" value="True">
+            <button id="markcomplete{{task.id}}" type="submit">Mark Completed</button>
+          {% else %}
+            <input type="hidden" name="completed" value="False">
+            <button id="markincomplete{{task.id}}" type="submit">Mark Incomplete</button>
+          {% endif %}
+        </form>
+        <br>
         <form action="{% url 'delete' task.id %}" method="post">
           {% csrf_token %}
           <button id="delete{{task.id}}" type="delete" href="delete/{task.id}" class="btn btn-danger">Delete</button>
