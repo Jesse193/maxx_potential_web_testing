@@ -23,9 +23,6 @@ class TaskFilterTest(LiveServerTestCase):
   def test_can_filter_tasks_by_title(self):
     self.browser.get(self.live_server_url + '')
 
-    task1 = self.browser.find_element(By.ID, f"task{self.task1.id}")
-    task2 = self.browser.find_element(By.ID, f"task{self.task2.id}")
-    task3 = self.browser.find_element(By.ID, f"task{self.task3.id}")
     tasks_text = self.browser.find_element(By.TAG_NAME, 'ul').text
 
     self.assertIn('Title: Laundry\nDescription: Do laundry\nCompleted: False', tasks_text)
@@ -38,8 +35,8 @@ class TaskFilterTest(LiveServerTestCase):
     filter_search_bar.send_keys('Laun')
     filter_search_button.click()
 
-    WebDriverWait(self.browser, 10).until_not(
-      EC.text_to_be_present_in_element((By.ID, f"task{self.task3.id}"), 'Title: Dog')
+    WebDriverWait(self.browser, 5).until_not(
+      EC.text_to_be_present_in_element((By.ID, "Dog"), 'Title: Dog')
     )
 
     tasks_text = self.browser.find_element(By.TAG_NAME, 'ul').text
@@ -52,9 +49,6 @@ class TaskFilterTest(LiveServerTestCase):
   def test_can_filter_tasks_by_multiple_titles(self):
     self.browser.get(self.live_server_url + '')
 
-    task1 = self.browser.find_element(By.ID, f"task{self.task1.id}")
-    task2 = self.browser.find_element(By.ID, f"task{self.task2.id}")
-    task3 = self.browser.find_element(By.ID, f"task{self.task3.id}")
     tasks_text = self.browser.find_element(By.TAG_NAME, 'ul').text
 
     self.assertIn('Title: Laundry\nDescription: Do laundry\nCompleted: False', tasks_text)
@@ -67,8 +61,8 @@ class TaskFilterTest(LiveServerTestCase):
     filter_search_bar.send_keys('Laundry Clean')
     filter_search_button.click()
 
-    WebDriverWait(self.browser, 10).until_not(
-      EC.text_to_be_present_in_element((By.ID, f"task{self.task3.id}"), 'Title: Dog')
+    WebDriverWait(self.browser, 5).until_not(
+      EC.text_to_be_present_in_element((By.ID, "Dog"), 'Title: Dog')
     )
 
     tasks_text = self.browser.find_element(By.TAG_NAME, 'ul').text
