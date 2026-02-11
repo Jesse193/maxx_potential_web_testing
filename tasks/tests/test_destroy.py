@@ -35,9 +35,4 @@ class TaskDestroyTest(LiveServerTestCase):
     self.assertIn('Title: Laundry', self.browser.page_source)
 
     with pytest.raises(ValueError, match="Field 'id' expected a number but got 'SomeInvlaidID'"):
-      Task.objects.filter(id="SomeInvlaidID").delete()
-
-
-
-
-    
+      Task.objects.filter(id="SomeInvlaidID").delete()   
