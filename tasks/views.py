@@ -21,3 +21,23 @@ def tasks(request):
   template = loader.get_template('tasks.html')
  
   return render(request, 'tasks.html', {'tasks': tasks, 'errors': errors})
+
+def delete(request, id):
+  errors = None
+  tasks = Task.objects.all()
+
+  if not str(id).isdigit():
+    errors={'ID': ["This id is not valid"]}
+    return render(request, 'tasks.html', {'tasks': tasks, 'errors': errors})
+
+
+  if request.method == "POST":
+    try:
+      task = Task.objects.get(id=id)
+      task.delete()
+      return redirect('tasks')
+    except task.DoesNotExist:
+      errors={'ID': ["This id doesn't exist"]}
+
+  return render(request, 'tasks.html', {'tasks': tasks, 'errors': errors})
+  

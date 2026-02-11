@@ -34,6 +34,10 @@
         <li id="task{{task.id}}">Title: {{task.title}} <br>Description: {{task.description}} <br>Completed: {{task.completed}}</li>
         <br>
         <br>
+        <form action="{% url 'delete' task.id %}" method="post">
+          {% csrf_token %}
+          <button id="delete{{task.id}}" type="delete" href="delete/{task.id}" class="btn btn-danger">Delete</button>
+        </form>
       {% endfor %}
     </ul>
   </body>
