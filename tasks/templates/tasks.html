@@ -4,7 +4,7 @@
     <h1>Tasks:</h1>
     {% if errors %}
       <div style="color: red;">
-        <ul>
+        <ul id="errors">
           {% for field, messages in errors.items %}
             {% for message in messages %}
              <li>
