@@ -48,8 +48,8 @@ class TaskFunctionalityTest(LiveServerTestCase):
 
     patch_button.click()
 
-    WebDriverWait(self.browser, 20).until(
-      EC.presence_of_element_located((By.ID, "Laundry"))
+    WebDriverWait(self.browser, 10).until(
+      EC.text_to_be_present_in_element((By.ID, "Laundry"), "Completed: True")
     )
 
     tasks_text = self.browser.find_element(By.TAG_NAME, 'ul').text
