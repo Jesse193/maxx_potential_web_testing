@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>Tasks:</h1>
+    {% if errors %}
+      <div style="color: red;">
+        <ul id="errors">
+          {% for field, messages in errors.items %}
+            {% for message in messages %}
+             <li>
+              {{field}}: {{message}}
+             </li>
+            {% endfor %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    <h2>Filter:</h2>
+    
+    <form action="{% url 'filter' %}" method="get">
+      {% csrf_token %}
+      <input id=filtersearchbar name="q" type="text">
+      <button id="filtersearchbutton" type="submit">Search</button>
+    </form>
+    <br>
+    <br>
+    <h2>Add Task:</h2>
+    <form action=" " method="post">
+      {% csrf_token %}
+      <label for="title">Title: </label>
+      <input id="title" type="text" name="title">
+      <br>
+      <br>
+      <label for="description">Description:</label>
+      <input id="description" type="text" name="description">
+      <br>
+      <br>
+      <input id="createtask" type="submit" value="Submit">
+    </form>
+    <h2>To do:</h2>
+    <ul>
+      {% for task in tasks %}
+        <li id="{{task.title}}">Title: {{task.title}} <br>Description: {{task.description}} <br>Completed: {{task.completed}}</li>
+        <br>
+        <br>
+        <form action="{% url 'patch' task.id %}" method="post">
+          {% csrf_token %}
+          {% if not task.completed %}
+            <input type="hidden" name="completed" value="True">
+            <button id="markcomplete{{task.id}}" type="submit">Mark Completed</button>
+          {% else %}
+            <input type="hidden" name="completed" value="False">
+            <button id="markincomplete{{task.id}}" type="submit">Mark Incomplete</button>
+          {% endif %}
+        </form>
+        <br>
+        <form action="{% url 'delete' task.id %}" method="post">
+          {% csrf_token %}
+          <button id="delete{{task.id}}" type="delete" href="delete/{task.id}" class="btn btn-danger">Delete</button>
+        </form>
+        <br>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
