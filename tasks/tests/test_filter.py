@@ -15,7 +15,6 @@ class TaskFilterTest(LiveServerTestCase):
 
 
     self.browser = webdriver.Chrome()
-    self.browser.implicitly_wait(10)
 
   def tearDown(self):
     self.browser.quit()

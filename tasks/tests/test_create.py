@@ -12,7 +12,6 @@ class TaskCreateTest(LiveServerTestCase):
     task1 = Task.objects.create(title='Laundry', description='Do laundry')
 
     self.browser = webdriver.Chrome()
-    self.browser.implicitly_wait(10)
 
   def tearDown(self):
     self.browser.quit()

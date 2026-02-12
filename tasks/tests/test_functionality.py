@@ -14,7 +14,6 @@ class TaskFunctionalityTest(LiveServerTestCase):
     self.task1 = Task.objects.create(title='Laundry', description='Do laundry')
 
     self.browser = webdriver.Chrome()
-    self.browser.implicitly_wait(10)
 
   def tearDown(self):
     self.browser.quit()
@@ -35,7 +34,7 @@ class TaskFunctionalityTest(LiveServerTestCase):
     description_input.send_keys('Do dishes')
     submit_button.click()
 
-    WebDriverWait(self.browser, 20).until(
+    WebDriverWait(self.browser, 10).until(
       EC.presence_of_element_located((By.ID, "Dishes"))
     )
     
@@ -61,7 +60,7 @@ class TaskFunctionalityTest(LiveServerTestCase):
 
     delete_button.click()
 
-    WebDriverWait(self.browser, 20).until_not(
+    WebDriverWait(self.browser, 10).until_not(
       EC.presence_of_element_located((By.ID, "Laundry"))
     )
 
