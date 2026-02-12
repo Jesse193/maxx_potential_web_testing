@@ -79,5 +79,42 @@ class TaskCreateTest(LiveServerTestCase):
 
     self.assertIn("description: This field cannot be blank", errors_div.text)
     
+  def test_task_title_cant_contain_special_chars(self):
+    self.browser.get(self.live_server_url + '')
 
+    title_input = self.browser.find_element(By.NAME, 'title')
+    description_input = self.browser.find_element(By.NAME, 'description')
+    submit_button = self.browser.find_element(By.ID, "createtask")
+
+    title_input.send_keys('@#$!')
+    description_input.send_keys('some description')
+    submit_button.click()
+
+    WebDriverWait(self.browser, 10).until(
+      EC.presence_of_element_located((By.ID, "errors"))
+    )
+
+    errors_div = self.browser.find_element(By.ID, "errors")
+
+    self.assertIn("title: Title can't contain special characters", errors_div.text)
+
+
+  def test_task_description_cant_contain_special_chars(self):
+    self.browser.get(self.live_server_url + '')
+
+    title_input = self.browser.find_element(By.NAME, 'title')
+    description_input = self.browser.find_element(By.NAME, 'description')
+    submit_button = self.browser.find_element(By.ID, "createtask")
+
+    title_input.send_keys('some title')
+    description_input.send_keys('@#$!')
+    submit_button.click()
+
+    WebDriverWait(self.browser, 10).until(
+      EC.presence_of_element_located((By.ID, "errors"))
+    )
+
+    errors_div = self.browser.find_element(By.ID, "errors")
+
+    self.assertIn("description: Description can't contain special characters", errors_div.text)
       
