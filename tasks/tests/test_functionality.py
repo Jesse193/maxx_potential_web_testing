@@ -6,9 +6,11 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from tasks.tests.factory import TaskFactory
 
 class TaskFunctionalityTest(LiveServerTestCase):
   def setUp(self):
+    tasks = TaskFactory.create_batch(100)
     self.task1 = Task.objects.create(title='Laundry', description='Do laundry')
 
     self.browser = webdriver.Chrome()
@@ -33,7 +35,7 @@ class TaskFunctionalityTest(LiveServerTestCase):
     description_input.send_keys('Do dishes')
     submit_button.click()
 
-    WebDriverWait(self.browser, 10).until(
+    WebDriverWait(self.browser, 20).until(
       EC.presence_of_element_located((By.ID, "Dishes"))
     )
     
@@ -46,7 +48,7 @@ class TaskFunctionalityTest(LiveServerTestCase):
 
     patch_button.click()
 
-    WebDriverWait(self.browser, 10).until(
+    WebDriverWait(self.browser, 20).until(
       EC.presence_of_element_located((By.ID, "Laundry"))
     )
 
@@ -59,7 +61,7 @@ class TaskFunctionalityTest(LiveServerTestCase):
 
     delete_button.click()
 
-    WebDriverWait(self.browser, 10).until_not(
+    WebDriverWait(self.browser, 20).until_not(
       EC.presence_of_element_located((By.ID, "Laundry"))
     )
 
